@@ -25,6 +25,36 @@
 
 ---
 
+### 4. Recipe Book 🔄 BACKLOG
+**Decision**: Add to backlog
+**Description**: Community recipe sharing platform where members can share favorite recipes
+**Future Consideration**: Evaluate implementation options and features
+
+---
+
+### 5. Classifieds 🔄 BACKLOG
+**Decision**: Add to backlog
+**Description**: Community classifieds board for buying, selling, and trading items within the congregation
+**Future Consideration**: Determine moderation needs and platform requirements
+
+---
+
+### 6. Bulk Item Share 🔄 BACKLOG
+**Decision**: Add to backlog
+**Description**: System for splitting up large Costco/bulk items among church members
+**Use Case**: Help members share bulk purchases to reduce waste and save money
+**Future Consideration**: Coordinate with existing community features
+
+---
+
+### 7. Item Share 🔄 BACKLOG
+**Decision**: Add to backlog
+**Description**: Tool lending library for sharing yard equipment, tools, and other items among members
+**Use Case**: Enable community resource sharing (lawn mowers, power tools, party supplies, etc.)
+**Future Consideration**: Determine inventory tracking and reservation system needs
+
+---
+
 ### 3. Google Workspace for Nonprofits ✅ DECIDED
 
 The church has Google Workspace for Nonprofits, so we'll use Google services wherever possible:
