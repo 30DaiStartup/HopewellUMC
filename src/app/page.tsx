@@ -2,9 +2,24 @@ import { AnnouncementBanner } from "@/components/announcement-banner";
 import { Button } from "@/components/ui/button";
 import { PrayerCarousel } from "@/components/prayer-carousel";
 import { Snowfall } from "@/components/snowfall";
+import { getUpcomingEvents } from "@/lib/calendar";
 import Link from "next/link";
 
-export default function Home() {
+// Re-fetch the homepage event highlights from Google Calendar hourly.
+export const revalidate = 3600;
+
+function eventBadge(dateString: string) {
+  const [year, month, day] = dateString.split("-").map(Number);
+  const date = new Date(year, (month ?? 1) - 1, day ?? 1);
+  return {
+    day: date.toLocaleDateString("en-US", { day: "numeric" }),
+    month: date.toLocaleDateString("en-US", { month: "short" }),
+  };
+}
+
+export default async function Home() {
+  const upcomingEvents = (await getUpcomingEvents(3)).slice(0, 3);
+
   return (
     <div className="min-h-screen">
       <AnnouncementBanner />
@@ -222,53 +237,40 @@ export default function Home() {
               <p className="text-lg text-muted-foreground">Join us for these special gatherings</p>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-              {/* Event cards will be dynamically populated */}
-              <div className="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow">
-                <div className="flex items-start mb-4">
-                  <div className="bg-[#0b5a7f] text-white rounded-lg p-3 mr-4 text-center min-w-[60px]">
-                    <div className="text-2xl font-bold">17</div>
-                    <div className="text-xs uppercase">Nov</div>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold mb-1">Sunday Worship</h3>
-                    <p className="text-sm text-muted-foreground">10:30 AM</p>
-                  </div>
-                </div>
-                <p className="text-muted-foreground">Join us for worship and fellowship</p>
+            {upcomingEvents.length > 0 ? (
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                {upcomingEvents.map((event) => {
+                  const badge = eventBadge(event.date);
+                  return (
+                    <div
+                      key={event.id}
+                      className="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow"
+                    >
+                      <div className="flex items-start mb-4">
+                        <div className="bg-[#0b5a7f] text-white rounded-lg p-3 mr-4 text-center min-w-[60px]">
+                          <div className="text-2xl font-bold">{badge.day}</div>
+                          <div className="text-xs uppercase">{badge.month}</div>
+                        </div>
+                        <div>
+                          <h3 className="text-lg font-bold mb-1">{event.title}</h3>
+                          <p className="text-sm text-muted-foreground">{event.time}</p>
+                        </div>
+                      </div>
+                      {event.description && (
+                        <p className="text-muted-foreground">{event.description}</p>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
-
-              <div className="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow">
-                <div className="flex items-start mb-4">
-                  <div className="bg-[#0b5a7f] text-white rounded-lg p-3 mr-4 text-center min-w-[60px]">
-                    <div className="text-2xl font-bold">20</div>
-                    <div className="text-xs uppercase">Nov</div>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold mb-1">Wednesday Bible Study</h3>
-                    <p className="text-sm text-muted-foreground">7:00 PM</p>
-                  </div>
-                </div>
-                <p className="text-muted-foreground">Grow in faith through God&apos;s Word</p>
-              </div>
-
-              <div className="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow">
-                <div className="flex items-start mb-4">
-                  <div className="bg-[#0b5a7f] text-white rounded-lg p-3 mr-4 text-center min-w-[60px]">
-                    <div className="text-2xl font-bold">24</div>
-                    <div className="text-xs uppercase">Dec</div>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold mb-1">Christmas Eve Service</h3>
-                    <p className="text-sm text-muted-foreground">7:00 PM</p>
-                  </div>
-                </div>
-                <p className="text-muted-foreground">Celebrate the birth of our Savior</p>
-              </div>
-            </div>
+            ) : (
+              <p className="text-center text-muted-foreground mb-8">
+                Check our calendar for upcoming services and events.
+              </p>
+            )}
 
             <div className="text-center">
-              <Link href="/connect">
+              <Link href="/calendar">
                 <Button
                   size="lg"
                   className="rounded-full border-2 border-[#0b5a7f] bg-transparent hover:bg-[#0b5a7f] hover:text-white text-[#0b5a7f] px-8 py-3"
