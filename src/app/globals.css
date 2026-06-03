@@ -314,3 +314,96 @@
 .prose a {
   @apply text-indigo-600 hover:text-indigo-700 underline;
 }
+
+/* =========================================================================
+   Christmas theme (demo)
+   -------------------------------------------------------------------------
+   Everything festive is scoped under `.christmas` on <html>. The original
+   "blue" theme is the absence of this class, so toggling it off fully
+   restores the site — nothing below the scope touches the default styling.
+
+   The site uses hard-coded brand colors via Tailwind arbitrary values
+   (e.g. bg-[#0b5a7f]). These rules remap that palette to a red + evergreen
+   Christmas scheme. Social/brand colors are intentionally left untouched.
+   ========================================================================= */
+.christmas {
+  /* Festive overrides for the shadcn design tokens */
+  --primary: 350 78% 38%;            /* christmas red   */
+  --primary-foreground: 0 0% 100%;
+  --ring: 145 60% 26%;               /* evergreen green */
+  --accent: 45 90% 55%;              /* warm gold       */
+  --background: 205 40% 98%;         /* soft snowy white */
+}
+
+/* Solid blue fills -> christmas red */
+.christmas .bg-\[\#0b5a7f\] { background-color: #b1122a; }
+.christmas .hover\:bg-\[\#0b5a7f\]:hover { background-color: #b1122a; }
+.christmas .hover\:bg-\[\#094e6d\]:hover { background-color: #8a0e20; }
+.christmas .hover\:bg-\[\#09646a\]:hover { background-color: #8a0e20; }
+
+/* Blue text/links -> evergreen green */
+.christmas .text-\[\#0b5a7f\] { color: #0f6b3f; }
+.christmas .text-\[\#094e6d\] { color: #0b4f2e; }
+.christmas .text-\[\#074159\] { color: #0b4f2e; }
+.christmas .hover\:text-\[\#0b5a7f\]:hover { color: #0f6b3f; }
+.christmas .hover\:text-\[\#094e6d\]:hover { color: #0b4f2e; }
+
+/* Blue borders/rings -> evergreen green */
+.christmas .border-\[\#0b5a7f\] { border-color: #0f6b3f; }
+.christmas .hover\:border-\[\#0b5a7f\]:hover { border-color: #0f6b3f; }
+.christmas .ring-\[\#0b5a7f\] { --tw-ring-color: #0f6b3f; }
+.christmas .focus\:ring-\[\#0b5a7f\]:focus { --tw-ring-color: #0f6b3f; }
+
+/* Blue gradients -> red gradients */
+.christmas .from-\[\#0b5a7f\] {
+  --tw-gradient-from: #b1122a var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(177 18 42 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.christmas .to-\[\#094e6d\] {
+  --tw-gradient-to: #7a0f20 var(--tw-gradient-to-position);
+}
+.christmas .to-\[\#0b5a7f\] {
+  --tw-gradient-to: #b1122a var(--tw-gradient-to-position);
+}
+
+/* -------------------------------------------------------------------------
+   Snowfall: white flakes that fall across a section and fade away.
+   ------------------------------------------------------------------------- */
+@keyframes hopewell-snowfall {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--snow-opacity, 0.9);
+  }
+  65% {
+    opacity: calc(var(--snow-opacity, 0.9) * 0.75);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 24px), 115%, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: 0;
+  display: block;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, #ffffff, rgba(255, 255, 255, 0.85));
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: hopewell-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+    display: none;
+  }
+}
