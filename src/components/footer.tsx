@@ -23,7 +23,7 @@ const footerSections = [
   {
     title: "CONNECT",
     links: [
-      { label: "Staff", href: "/about/staff" },
+      { label: "Staff", href: "/connect/staff" },
       { label: "Prayer", href: "/prayer" },
       { label: "Get Involved", href: "/connect" },
       { label: "Visit Us", href: "/visit" },
