@@ -11,7 +11,7 @@ export default function Home() {
 
       <main>
         {/* Hero Section */}
-        <section className="relative overflow-hidden py-16 md:py-24 px-4 bg-gradient-to-b from-gray-50 to-white">
+        <section className="christmas-hero relative overflow-hidden py-16 md:py-24 px-4 bg-gradient-to-b from-gray-50 to-white">
           <Snowfall />
           <div className="relative z-10 container mx-auto max-w-6xl text-center">
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">

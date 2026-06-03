@@ -367,6 +367,19 @@
   --tw-gradient-to: #b1122a var(--tw-gradient-to-position);
 }
 
+/* Wintry hero backdrop so the white snow is visible (a plain white hero would
+   hide it). Tinted blue at the top where flakes appear, fading to white at the
+   bottom where they melt away — keeps the dark hero text readable. */
+.christmas .christmas-hero {
+  background-image: linear-gradient(
+    to bottom,
+    #bcd4ec 0%,
+    #d6e6f5 40%,
+    #eef5fb 70%,
+    #ffffff 100%
+  );
+}
+
 /* -------------------------------------------------------------------------
    Snowfall: white flakes that fall across a section and fade away.
    ------------------------------------------------------------------------- */
@@ -392,8 +405,10 @@
   top: 0;
   display: block;
   border-radius: 9999px;
-  background: radial-gradient(circle at 30% 30%, #ffffff, rgba(255, 255, 255, 0.85));
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+  background: radial-gradient(circle at 30% 30%, #ffffff, rgba(255, 255, 255, 0.9));
+  /* Soft cool shadow gives flakes definition even over the lightest part of
+     the hero, so they read as snow rather than disappearing. */
+  box-shadow: 0 1px 4px rgba(40, 70, 120, 0.45), 0 0 6px rgba(255, 255, 255, 0.6);
   opacity: 0;
   will-change: transform, opacity;
   animation-name: hopewell-snowfall;
