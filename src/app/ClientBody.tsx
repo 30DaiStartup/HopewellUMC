@@ -3,6 +3,8 @@
 import { useEffect } from "react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { ThemeProvider } from "@/contexts/theme-context";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function ClientBody({
   children,
@@ -16,10 +18,13 @@ export default function ClientBody({
   }, []);
 
   return (
-    <div className="antialiased">
-      <Header />
-      {children}
-      <Footer />
-    </div>
+    <ThemeProvider>
+      <div className="antialiased">
+        <Header />
+        {children}
+        <Footer />
+        <ThemeToggle />
+      </div>
+    </ThemeProvider>
   );
 }

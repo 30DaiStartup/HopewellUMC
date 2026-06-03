@@ -1,6 +1,7 @@
 import { AnnouncementBanner } from "@/components/announcement-banner";
 import { Button } from "@/components/ui/button";
 import { PrayerCarousel } from "@/components/prayer-carousel";
+import { Snowfall } from "@/components/snowfall";
 import Link from "next/link";
 
 export default function Home() {
@@ -10,8 +11,9 @@ export default function Home() {
 
       <main>
         {/* Hero Section */}
-        <section className="relative py-16 md:py-24 px-4 bg-gradient-to-b from-gray-50 to-white">
-          <div className="container mx-auto max-w-6xl text-center">
+        <section className="relative overflow-hidden py-16 md:py-24 px-4 bg-gradient-to-b from-gray-50 to-white">
+          <Snowfall />
+          <div className="relative z-10 container mx-auto max-w-6xl text-center">
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
               <span className="block text-foreground mb-2">Welcome to</span>
               <span className="block text-[#0b5a7f]">Hopewell UMC</span>
